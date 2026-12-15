@@ -14,10 +14,6 @@
 
 ---
 
-<p align="center">
-  <img src="assets/proof.png" alt="proof" width="500" />
-</p>
-
 ---
 
 ## Screenshots
