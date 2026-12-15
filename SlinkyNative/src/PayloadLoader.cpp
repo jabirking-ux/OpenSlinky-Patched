@@ -37,9 +37,6 @@ InjectionStatus PayloadLoader::LoadAndStart(HMODULE hModule, const MinecraftInfo
         return InjectionStatus::Failed;
     }
 
-    // Read and define dev.slinky classes
-    DefinePayloadClasses(env, mcInfo.classLoader, jarPath);
-
     // Register native bridge methods
     if (!NativeBridge::Register(env, mcInfo.classLoader)) {
         Logger::Log(L"FINAL STATUS: FAILED");

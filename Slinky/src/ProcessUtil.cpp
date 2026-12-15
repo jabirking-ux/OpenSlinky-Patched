@@ -45,6 +45,11 @@ static BOOL CALLBACK EnumWindowsProc(HWND hWnd, LPARAM lParam) {
 
     wchar_t titleBuf[512] = { 0 };
     if (GetWindowTextW(hWnd, titleBuf, 512) > 0) {
+        std::wstring lowerTitle = titleBuf;
+        std::transform(lowerTitle.begin(), lowerTitle.end(), lowerTitle.begin(), ::towlower);
+        if (lowerTitle.find(L"augustus") != std::wstring::npos) {
+            return TRUE;
+        }
         TargetWindow tw;
         tw.hWnd = hWnd;
         tw.pid = pid;

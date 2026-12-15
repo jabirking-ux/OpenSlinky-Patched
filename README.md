@@ -1,9 +1,9 @@
 <p align="center">
   <img src="assets/ss.png" alt="Open Slinky Banner" width="350" />
   <br>
-  <font size="6"><b>Open Slinky</b></font>
+  <font size="6"><b>Open Slinky (Patched Fork)</b></font>
   <br>
-  <font size="3">by Skid Solutions</font>
+  <font size="3">Fork of <a href="https://github.com/Skid-Technology/OpenSlinky">Skid-Technology/OpenSlinky</a> — patched for Minecraft 1.8.9 (Vanilla &amp; Forge) bootstrap, SRG/Official remapping, ClickGUI input, and Augustus process filtering</font>
 </p>
 
 ---
@@ -23,6 +23,16 @@
 
 <p align="center">
   <img src="assets/proof.png" alt="proof" width="500" />
+</p>
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/ss.png" alt="Open Slinky Screenshot" width="500" />
+  <br>
+  <img src="assets/proof.png" alt="Open Slinky Proof" width="500" />
 </p>
 
 ---
