@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSlinky — Free &amp; Open-Source Minecraft 1.8.9 Client</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --border: #23293a;
+      --text: #e8ecf4;
+      --muted: #8b95ab;
+      --accent: #6c8cff;
+      --accent-hover: #8aa3ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+    nav a { margin-left: 24px; color: var(--muted); font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+    .hero {
+      max-width: 900px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(108, 140, 255, 0.12);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section { max-width: 1100px; margin: 72px auto; padding: 0 20px; }
+    h2 { font-size: 1.8rem; margin-bottom: 28px; text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">OpenSlinky</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">100% Free &amp; Open-Source • Minecraft 1.8.9</div>
+      <h1>Precision Ghost Client.<br />Zero Cost.</h1>
+      <p>
+        OpenSlinky (Patched Fork) is a free, open-source injection client for Minecraft 1.8.9
+        supporting both Vanilla (official) and Forge (SRG) runtimes.
+      </p>
+      <div class="cta-group" id="download">
+        <a class="btn btn-primary" href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" target="_blank" rel="noopener">Download Release</a>
+        <a class="btn btn-secondary" href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Built for 1.8.9</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Vanilla &amp; Forge Support</h3>
+          <p>Properly remapped SRG and Official payloads with lazy class loading for seamless injection.</p>
+        </div>
+        <div class="card">
+          <h3>66+ Modules</h3>
+          <p>Combat, Movement, Render, World, and Utility modules with a clean ClickGUI (Right Shift).</p>
+        </div>
+        <div class="card">
+          <h3>Free &amp; Open Source</h3>
+          <p>No paywalls, no accounts, no DRM. Inspect, build, and customize the full C++ &amp; Java source.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    OpenSlinky (Patched Fork) • <a href="https://github.com/jabirking-ux/OpenSlinky-Patched">GitHub</a>
+  </footer>
+</body>
+</html>
