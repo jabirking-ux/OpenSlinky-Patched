@@ -1,342 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FA5025" />
-  <title>OpenSlinky — Free Minecraft 1.8.9 Ghost Client</title>
-  <link rel="preconnect" href="https://rsms.me/" />
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-  <style>
-    :root {
-      --color-dark: #141414;
-      --color-light: #f1f0ea;
-      --color-accent: #f35d12;
-      --color-accent-end: #ff2c55;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    ::selection { background: var(--color-accent); color: var(--color-dark); }
-    html { font-family: "Inter var", "Inter", -apple-system, BlinkMacSystemFont, sans-serif; scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--color-dark);
-      color: var(--color-light);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.3.3"><meta name="description" content="Slinky ghost client for Minecraft"><meta name="keywords" content="slinky, ghost client"><meta name="theme-color" content="#FA5025"><link rel="sitemap" href="/sitemap-index.xml"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/vnd.microsoft.icon"><link rel="preload" href="/fonts/Inter-roman.var.woff2?v=3.19" as="font" type="font/woff2" crossorigin><title>OpenSlinky — Free &amp; Open-Source</title><link rel="stylesheet" href="./_astro/Basic.ge4G5vSp.css">
+<style>.fade[data-astro-cid-nqyoz3zf]{-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,0) 10%,rgba(0,0,0,1) 75%);mask-image:linear-gradient(0deg,#0000 10%,#000 75%)}
+</style></head> <body class="bg-dark text-light selection:text-dark selection:bg-accent m-0 min-h-screen flex flex-col"> <nav class="fixed top-0 z-50 w-full font-semibold text-light sm:px-4 sm:pt-4"> <div class="bg-dark/50 backdrop-blur border-b sm:border border-light/10 sm:rounded-full flex flex-col sm:flex-row justify-center sm:items-center gap-8 max-w-6xl mx-auto px-5 py-3"> <div class="w-full flex justify-between items-center select-none"> <a href="./" translate="no" aria-label="Home" class="text-xl font-bold lowercase hover:text-accent transition-colors ">
+Slinky
+</a> <button id="nav-expand" class="peer grow flex justify-end sm:hidden" aria-controls="nav-items" aria-label="Expand navigation menu" aria-expanded="false"> <svg viewBox="0 0 384 512" id="nav-expand-icon" class="transition-transform fill-light/50 h-6 in-aria-expanded:rotate-180"><!--!Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M169.4 137.4c12.5-12.5 32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L192 205.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160z" /></svg> </button> </div> <div id="nav-items" class="whitespace-nowrap flex hidden transition-height sm:flex flex-col sm:flex-row justify-center sm:justify-between gap-8"> <a id="nav-purchase" href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" class="hover:text-accent transition-colors text-light/70">
+Purchase <span id="nav-discount-rate" class="hidden font-bold uppercase rounded-lg text-sm px-2 py-1 text-green-400 bg-green-400/10">30% off</span> </a> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" class="hover:text-accent transition-colors text-light/70"> Docs </a><a href="https://github.com/jabirking-ux/OpenSlinky-Patched/commits/main" target="_self" class="hover:text-accent transition-colors text-light/70"> Changelog </a><a href="https://github.com/jabirking-ux/OpenSlinky-Patched/issues" target="_self" class="hover:text-accent transition-colors text-light/70"> Contact </a> </div> </div> </nav> <div class="h-20"></div> <script>(function(){const discountExpiry = 1799020799;
 
-    /* Navbar */
-    .nav-wrap {
-      position: fixed;
-      top: 0;
-      z-index: 50;
-      width: 100%;
+  const items = document.getElementById("nav-items");
+  const expand = document.getElementById("nav-expand");
+
+  expand.addEventListener("click", () => {
+    items.classList.toggle("hidden");
+    expand.ariaExpanded = (expand.ariaExpanded === "true") ? "false" : "true";
+  });
+
+  if ((Date.now()/1000) < discountExpiry) {
+    document.getElementById("nav-purchase").classList.add("hover:text-green-400");
+    document.getElementById("nav-discount-rate").classList.add("inline-block");
+  }
+})();</script> <main class="h-full flex-1">  <section class="flex flex-col justify-center items-center gap-2 mx-auto p-8 my-4"> <svg viewBox="0 0 68.474281 24.42918" xmlns:svg="http://www.w3.org/2000/svg" class="h-24 sm:h-36">
+  <defs id="defs1">
+    <linearGradient id="linearGradient4">
+      <stop style="stop-color:#f35d12;stop-opacity:1;" offset="0" id="stop4" />
+      <stop style="stop-color:#ff2c55;stop-opacity:1;" offset="1" id="stop5" />
+    </linearGradient>
+    <linearGradient xlink:href="#linearGradient4" id="linearGradient5" x1="0.37171468" y1="11.15144" x2="68.581352" y2="11.15144" gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g id="layer1">
+    <path style="fill:url(#linearGradient5);stroke-width:50;paint-order:stroke fill markers" d="m 6.050841,18.558964 q -1.7159129,0 -3.0705809,-0.564445 Q 1.6481698,17.407496 0.85794679,16.414072 0.09030156,15.398071 -9.6392632e-6,14.133715 H 4.2897725 q 0.090311,0.6096 0.564445,0.948267 0.4741338,0.338667 1.1740457,0.338667 0.5418672,0 0.8579564,-0.225778 0.3160892,-0.225778 0.3160892,-0.587023 0,-0.474133 -0.5192894,-0.699911 Q 6.16373,13.682159 4.9671065,13.411225 3.6124385,13.140291 2.7093265,12.801624 1.8062144,12.462957 1.1288804,11.695312 0.47412418,10.927667 0.47412418,9.6181545 q 0,-1.1288901 0.60960062,-2.0320021 0.6096006,-0.9256898 1.7836463,-1.467557 1.1966234,-0.5418673 2.8673807,-0.5418673 2.483558,0 3.9059595,1.2192013 1.4224017,1.2192012 1.6481797,3.2060476 H 7.29262 Q 7.179731,9.3923765 6.7507528,9.0762873 6.3443524,8.7376202 5.6444405,8.7376202 q -0.5418672,0 -0.8353786,0.2032002 -0.2709336,0.2032003 -0.2709336,0.5644451 0,0.451556 0.5192894,0.6999115 0.5192894,0.225778 1.6707573,0.474134 1.3772458,0.293512 2.2803579,0.654756 0.9256898,0.361245 1.6030241,1.174046 0.699912,0.790223 0.699912,2.167469 0,1.106312 -0.654757,1.986846 -0.632178,0.880535 -1.8288015,1.399824 -1.1740457,0.496712 -2.7770695,0.496712 z M 17.375038,1.6933464 V 18.400919 H 12.949789 V 1.6933464 Z m 4.234761,2.8673807 q -1.174045,0 -1.896535,-0.6321784 -0.699912,-0.6547562 -0.699912,-1.6256017 0,-0.9934232 0.699912,-1.64817943 0.72249,-0.654756221276 1.896535,-0.654756221276 1.151468,0 1.85138,0.654756221276 0.72249,0.65475623 0.72249,1.64817943 0,0.9708455 -0.72249,1.6256017 -0.699912,0.6321784 -1.85138,0.6321784 z m 2.190047,1.1740456 V 18.400919 H 19.374597 V 5.7347727 Z m 10.285613,-0.112889 q 2.190046,0 3.476981,1.4675571 1.286934,1.4449792 1.286934,3.9285372 v 7.382941 h -4.425248 v -6.795918 q 0,-1.083735 -0.564446,-1.6933351 -0.564445,-0.6321784 -1.512712,-0.6321784 -0.993423,0 -1.557868,0.6321784 -0.564445,0.6096001 -0.564445,1.6933351 v 6.795918 H 25.799406 V 5.7347727 h 4.425249 V 7.5409968 Q 30.811677,6.6830404 31.805101,6.163751 32.798524,5.6218837 34.085459,5.6218837 Z M 48.683436,18.400919 45.183877,13.208025 v 5.192894 H 40.758628 V 1.6933464 h 4.425249 v 9.0085426 l 3.499559,-4.9671163 h 5.305784 l -4.989694,6.3669403 5.080005,6.299206 z M 68.474275,5.7347727 60.436578,24.429192 h -4.809071 l 3.025425,-6.57014 -5.192894,-12.1242793 h 4.92196 l 2.664181,7.1797403 2.573869,-7.1797403 z" aria-label="slinky" />
+  </g>
+</svg> <p class="sm:text-lg text-light/90">Minecraft <b>1.7.10</b> & <b>1.8.9</b> ghost client</p> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" class="text-dark bg-light hover:bg-accent hover:scale-105 transition-all px-8 py-4 rounded-2xl font-medium text-2xl mt-10">
+Download free &rarr;
+</a> <p id="discount-alert" class="hidden text-light/75 text-sm"> <b class="text-green-400">30% sale</b> ends in <b id="discount-alert-expiry"></b> </p> </section> <section class="grid sm:grid-cols-2 justify-center items-center gap-12 max-w-6xl mx-auto p-8 my-4 " data-astro-cid-nqyoz3zf> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" class="sm:ml-auto sm:mr-0" data-astro-cid-nqyoz3zf> <img src="./_astro/piercing.Mur9LK3l_Z1SJDwO.webp" alt="Settings for the Piercing module" loading="eager" data-astro-cid-nqyoz3zf="true" decoding="async" width="860" height="520" class="object-fill fade border-2 border-light/20 hover:border-accent/75 hover:-translate-y-1 transition-all rounded-xl"> </a> <div class="flex flex-col gap-2 self-center text-lg" data-astro-cid-nqyoz3zf> <h2 class="font-black text-3xl md:text-4xl lg:text-5xl" data-astro-cid-nqyoz3zf>Feature-packed.</h2>  <p>
+Slinky is a Minecraft ghost client. Including <span class="text-accent font-semibold">50+</span>
+modules, it ensures a great experience no matter what gamemode you're playing.
+</p> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" class="mt-2 text-lg sm:text-xl text-light font-bold hover:text-accent hover:translate-x-0.5 transition-all">View modules &rarr;</a>  </div> </section> <section class="grid sm:grid-cols-2 justify-center items-center gap-12 max-w-6xl mx-auto p-8 my-4 sm:text-right" data-astro-cid-nqyoz3zf> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched#how-to-build" class="sm:order-last sm:ml-0 sm:mr-auto" data-astro-cid-nqyoz3zf> <img src="./_astro/loader.DGfeWszc_Z1dD6r1.webp" alt="The Slinky loader" loading="eager" data-astro-cid-nqyoz3zf="true" decoding="async" width="960" height="606" class="object-fill fade border-2 border-light/20 hover:border-accent/75 hover:-translate-y-1 transition-all rounded-xl"> </a> <div class="flex flex-col gap-2 self-center text-lg" data-astro-cid-nqyoz3zf> <h2 class="font-black text-3xl md:text-4xl lg:text-5xl" data-astro-cid-nqyoz3zf>Injectable.</h2>  <div> <p>Slinky injects into Minecraft <span class="text-accent font-semibold">1.7.10</span> and <span class="text-accent font-semibold">1.8.9</span>.</p> <p>Supports Vanilla, Forge, Ornithe&sup1;, Lunar&sup2; and Badlion&sup2;.</p> </div> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched#how-to-build" class="mt-2 text-lg sm:text-xl text-light font-bold hover:text-accent hover:translate-x-0.5 transition-all">System requirements &rarr;</a> <div class="text-sm text-light/75 italic mt-2"> <p><sup>1</sup> Ornithe is only supported on <b>1.8.9</b>.</p> <p><sup>2</sup> Third party clients can always break compatibility in the future.</p> </div>  </div> </section> <section class="grid sm:grid-cols-2 justify-center items-center gap-12 max-w-6xl mx-auto p-8 my-4 " data-astro-cid-nqyoz3zf> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" class="sm:ml-auto sm:mr-0" data-astro-cid-nqyoz3zf> <img src="./_astro/menu.BCjpfKqN_AIHx7.webp" alt="Screenshot of the profiles tab" loading="eager" data-astro-cid-nqyoz3zf="true" decoding="async" width="1468" height="764" class="object-fill fade border-2 border-light/20 hover:border-accent/75 hover:-translate-y-1 transition-all rounded-xl"> </a> <div class="flex flex-col gap-2 self-center text-lg" data-astro-cid-nqyoz3zf> <h2 class="font-black text-3xl md:text-4xl lg:text-5xl" data-astro-cid-nqyoz3zf>Flexible.</h2>  <p>
+Configure your Slinky settings to be as subtle or as blatant as you want, the choice is up to you.
+</p> <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" class="mt-2 text-lg sm:text-xl text-light font-bold hover:text-accent hover:translate-x-0.5 transition-all">Generate a profile &rarr;</a>  </div> </section>  </main> <footer class="w-full mx-auto max-w-6xl px-8 pb-8 pt-4"> <hr class="w-full border-dashed border-t border-light/10 mb-12"> <div class="flex flex-col-reverse md:flex-row gap-4"> <div class="flex flex-col items-start"> <img src="./_astro/slinkware.DWntIU5S_TEqJ6.svg" alt="Slinkware" loading="lazy" decoding="async" width="98" height="17" class="h-5 my-1"> <p class="text-light/50 text-sm">Postbus 1034, 8300BA Emmeloord, The Netherlands</p> <div class="grow mb-4"></div> <p class="text-light/50 text-sm"><b>KVK</b> 90583493</p> <p class="text-light/50 text-sm"><b>VAT</b> NL004831163B50</p> </div> <div class="grow"></div> <div class="flex flex-row gap-12"> <div class="flex flex-col gap-1"> <a class=" text-light/70 hover:text-accent transition-colors" href="/refunds/">Refund policy</a><a class=" text-light/70 hover:text-accent transition-colors" href="/privacy/">Privacy policy</a><a class=" text-light/70 hover:text-accent transition-colors" href="/terms/">Terms of service</a><a class=" text-light/70 hover:text-accent transition-colors" href="https://github.com/jabirking-ux/OpenSlinky-Patched#how-to-build">Requirements</a> </div><div class="flex flex-col gap-1"> <a class=" text-light/70 hover:text-accent transition-colors" href="https://github.com/jabirking-ux/OpenSlinky-Patched">Profile generator</a><a class=" text-light/70 hover:text-accent transition-colors" href="/telegram/">Telegram</a><a class=" text-light/70 hover:text-accent transition-colors" href="/download/">Download</a><a class=" text-light/70 hover:text-accent transition-colors" href="https://github.com/jabirking-ux/OpenSlinky-Patched/issues">Contact</a> </div> </div> </div> </footer></body></html> <script>(function(){const discountExpiry = 1799020799;
+
+  const remaining = document.getElementById("discount-alert-expiry");
+
+  const updateBanner = () => {
+    const SEC_PER_MIN = 60;
+    const SEC_PER_HOUR = 60 * SEC_PER_MIN;
+    const SEC_PER_DAY = 24 * SEC_PER_HOUR;
+
+    const remainingSeconds = Math.round(discountExpiry - (Date.now() / 1000));
+    if (remainingSeconds < 0) {
+      return false;
     }
-    @media (min-width: 640px) {
-      .nav-wrap { padding: 1rem 1rem 0; }
+
+    if (remainingSeconds > 2 * SEC_PER_DAY) {
+      remaining.textContent = `${(remainingSeconds/SEC_PER_DAY).toFixed()} days`;
+    } else {
+      const hrs = Math.floor(remainingSeconds/SEC_PER_HOUR);
+      const mins = Math.floor((remainingSeconds % SEC_PER_HOUR) / SEC_PER_MIN);
+      const secs = remainingSeconds % SEC_PER_MIN;
+      const fmt = (n) => n.toFixed().padStart(2, "0");
+      remaining.textContent = `${fmt(hrs)}:${fmt(mins)}:${fmt(secs)}`;
+      remaining.classList.add("font-mono");
     }
-    nav {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      background: rgba(20, 20, 20, 0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(241, 240, 234, 0.1);
-    }
-    @media (min-width: 640px) {
-      nav {
-        border-radius: 9999px;
-        border: 1px solid rgba(241, 240, 234, 0.1);
-        justify-content: center;
-        gap: 2rem;
+
+    // NOTE: don't request more updates if the remaining time is more than two days.
+    return remainingSeconds < 2 * SEC_PER_DAY;
+  }
+
+  if ((Date.now()/1000) < discountExpiry) {
+    document.getElementById("discount-alert").classList.remove("hidden");
+  }
+
+  if (updateBanner()) {
+    const timer = setInterval(() => {
+      if (!updateBanner()) {
+        clearInterval(timer);
       }
-    }
-    .nav-brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      text-transform: lowercase;
-      transition: color 0.15s;
-    }
-    .nav-brand:hover { color: var(--color-accent); }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-    .nav-links a {
-      font-weight: 600;
-      font-size: 1rem;
-      color: rgba(241, 240, 234, 0.7);
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--color-accent); }
-    .nav-spacer { height: 5rem; }
-
-    /* Hero */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 1rem auto;
-      padding: 2rem;
-      text-align: center;
-    }
-    .hero-wordmark {
-      font-size: clamp(4rem, 11vw, 7.5rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      text-transform: lowercase;
-      background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-end) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      user-select: none;
-    }
-    .hero-sub {
-      color: rgba(241, 240, 234, 0.9);
-      font-size: 1.125rem;
-      margin-top: 0.5rem;
-    }
-    .hero-cta {
-      display: inline-block;
-      margin-top: 2.5rem;
-      padding: 1rem 2rem;
-      border-radius: 1rem;
-      background: var(--color-light);
-      color: var(--color-dark);
-      font-size: 1.5rem;
-      font-weight: 500;
-      transition: transform 0.15s, background-color 0.15s;
-    }
-    .hero-cta:hover {
-      background: var(--color-accent);
-      transform: scale(1.05);
-    }
-
-    /* Feature Sections */
-    .feature-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      justify-content: center;
-      align-items: center;
-      gap: 3rem;
-      max-width: 72rem;
-      margin: 1rem auto;
-      padding: 2rem;
-    }
-    @media (min-width: 640px) {
-      .feature-row { grid-template-columns: 1fr 1fr; }
-      .text-right-sm { text-align: right; }
-      .order-last-sm { order: 2; }
-    }
-    .feature-card-wrap {
-      display: block;
-      border-radius: 0.75rem;
-      border: 2px solid rgba(241, 240, 234, 0.2);
-      background: #1a1a1a;
-      overflow: hidden;
-      transition: border-color 0.15s, transform 0.15s;
-      -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0) 8%, rgba(0,0,0,1) 70%);
-      mask-image: linear-gradient(0deg, rgba(0,0,0,0) 8%, rgba(0,0,0,1) 70%);
-    }
-    .feature-card-wrap:hover {
-      border-color: rgba(243, 93, 18, 0.75);
-      transform: translateY(-4px);
-    }
-    .feature-h2 {
-      font-weight: 900;
-      font-size: 2.25rem;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    @media (min-width: 1024px) {
-      .feature-h2 { font-size: 3rem; }
-    }
-    .feature-p {
-      font-size: 1.125rem;
-      color: rgba(241, 240, 234, 0.9);
-      margin-bottom: 0.75rem;
-    }
-    .accent-num { color: var(--color-accent); font-weight: 600; }
-    .feature-link {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-      transition: color 0.15s;
-    }
-    .feature-link:hover { color: var(--color-accent); }
-    .footnote {
-      font-size: 0.875rem;
-      font-style: italic;
-      color: rgba(241, 240, 234, 0.75);
-      margin-top: 0.5rem;
-    }
-
-    /* Mockup Cards */
-    .mock-ui { padding: 1.5rem; font-size: 0.9rem; }
-    .mock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-weight: 700; }
-    .mock-pill { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; background: rgba(241, 240, 234, 0.1); color: rgba(241, 240, 234, 0.75); }
-    .mock-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-top: 1px solid rgba(241, 240, 234, 0.08); color: rgba(241, 240, 234, 0.8); }
-    .toggle { width: 32px; height: 18px; border-radius: 999px; background: rgba(241, 240, 234, 0.18); position: relative; }
-    .toggle.on { background: var(--color-accent); }
-    .mock-term { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1.5rem; background: #101010; color: rgba(241, 240, 234, 0.85); font-size: 0.85rem; }
-    .mock-term .orange { color: var(--color-accent); font-weight: 700; }
-    .mock-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .mock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(241, 240, 234, 0.08); }
-    .mock-tab.active { background: var(--color-accent); color: var(--color-dark); }
-
-    /* Footer */
-    footer {
-      width: 100%;
-      max-width: 72rem;
-      margin: auto auto 0;
-      padding: 1rem 2rem 2rem;
-    }
-    .footer-hr {
-      width: 100%;
-      border: none;
-      border-top: 1px dashed rgba(241, 240, 234, 0.1);
-      margin-bottom: 3rem;
-    }
-    .footer-grid {
-      display: flex;
-      flex-direction: column-reverse;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-    @media (min-width: 768px) {
-      .footer-grid { flex-direction: row; }
-    }
-    .footer-brand { font-size: 1.125rem; font-weight: 800; text-transform: lowercase; margin-bottom: 0.25rem; }
-    .footer-meta { font-size: 0.875rem; color: rgba(241, 240, 234, 0.5); }
-    .footer-cols { display: flex; gap: 3rem; }
-    .footer-col { display: flex; flex-direction: column; gap: 0.25rem; }
-    .footer-col a { color: rgba(241, 240, 234, 0.7); transition: color 0.15s; }
-    .footer-col a:hover { color: var(--color-accent); }
-  </style>
-</head>
-<body>
-  <div class="nav-wrap">
-    <nav>
-      <a href="#" class="nav-brand">openslinky</a>
-      <div class="nav-links">
-        <a href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" target="_blank" rel="noopener">Download</a>
-        <a href="https://github.com/jabirking-ux/OpenSlinky-Patched#how-to-build" target="_blank" rel="noopener">Docs</a>
-        <a href="https://github.com/jabirking-ux/OpenSlinky-Patched/commits/main" target="_blank" rel="noopener">Changelog</a>
-        <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </nav>
-  </div>
-  <div class="nav-spacer"></div>
-
-  <main>
-    <section class="hero" id="download">
-      <div class="hero-wordmark">openslinky</div>
-      <p class="hero-sub">Free &amp; open-source Minecraft <strong>1.8.9</strong> ghost client</p>
-      <a class="hero-cta" href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" target="_blank" rel="noopener">Get started &rarr;</a>
-    </section>
-
-    <section class="feature-row" id="features">
-      <a class="feature-card-wrap" href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">
-        <div class="mock-ui">
-          <div class="mock-header">
-            <span>Piercing</span>
-            <span class="mock-pill">NONE</span>
-          </div>
-          <div class="mock-row"><span>Sort targets by</span><span>Hurt time</span></div>
-          <div class="mock-row"><span>Non-player entities</span><span class="toggle"></span></div>
-          <div class="mock-row"><span>Friendlies</span><span class="toggle"></span></div>
-          <div class="mock-row"><span>Bots</span><span class="toggle on"></span></div>
-          <div class="mock-row"><span>Enemies</span><span class="toggle"></span></div>
-        </div>
-      </a>
-      <div>
-        <h2 class="feature-h2">Feature-packed.</h2>
-        <p class="feature-p">
-          OpenSlinky is a free Minecraft ghost client. Including <span class="accent-num">66+</span> modules,
-          it ensures a great experience no matter what gamemode you're playing.
-        </p>
-        <a class="feature-link" href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">View modules &rarr;</a>
-      </div>
-    </section>
-
-    <section class="feature-row">
-      <div class="text-right-sm">
-        <h2 class="feature-h2">Injectable.</h2>
-        <p class="feature-p">
-          OpenSlinky injects into Minecraft <span class="accent-num">1.8.9</span>.
-          Supports Vanilla (Official) and Forge (SRG).
-        </p>
-        <a class="feature-link" href="https://github.com/jabirking-ux/OpenSlinky-Patched#how-to-build" target="_blank" rel="noopener">System requirements &rarr;</a>
-        <p class="footnote">100% free &amp; open-source — no license key, no paywall, no DRM.</p>
-      </div>
-      <a class="feature-card-wrap order-last-sm" href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" target="_blank" rel="noopener">
-        <div class="mock-term">
-          <div class="orange">&gt; INJECTING</div>
-          <div>detected Minecraft 1.8.9</div>
-          <div>payload added to game class loader</div>
-          <div>Patched 14 classes (0 failed, 0 warnings)</div>
-          <div>FINAL STATUS: RUNNING</div>
-        </div>
-      </a>
-    </section>
-
-    <section class="feature-row">
-      <a class="feature-card-wrap" href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">
-        <div class="mock-ui">
-          <div class="mock-tabs">
-            <span class="mock-tab">Combat</span>
-            <span class="mock-tab">Move</span>
-            <span class="mock-tab">Visual</span>
-            <span class="mock-tab">Utility</span>
-            <span class="mock-tab active">Profiles</span>
-          </div>
-          <div class="mock-row"><span>Default</span><span>Loaded</span></div>
-          <div class="mock-row"><span>HypixelLegit</span><span>Ready</span></div>
-          <div class="mock-row"><span>MMC</span><span>Ready</span></div>
-        </div>
-      </a>
-      <div>
-        <h2 class="feature-h2">Flexible.</h2>
-        <p class="feature-p">
-          Configure your OpenSlinky settings to be as subtle or as blatant as you want,
-          the choice is up to you.
-        </p>
-        <a class="feature-link" href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">Browse source &rarr;</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <hr class="footer-hr" />
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">openslinky</div>
-        <div class="footer-meta">Patched Fork of Skid-Technology/OpenSlinky • Free &amp; Open Source</div>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <a href="https://github.com/jabirking-ux/OpenSlinky-Patched" target="_blank" rel="noopener">Source Code</a>
-          <a href="https://github.com/jabirking-ux/OpenSlinky-Patched/releases" target="_blank" rel="noopener">Releases</a>
-        </div>
-        <div class="footer-col">
-          <a href="https://github.com/Skid-Technology/OpenSlinky" target="_blank" rel="noopener">Original Repo</a>
-          <a href="#features">Features</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+    }, 1000);
+  }
+})();</script>
