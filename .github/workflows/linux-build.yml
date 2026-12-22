@@ -30,21 +30,24 @@ jobs:
         working-directory: SlinkyClient
         run: chmod +x gradlew && ./gradlew build
 
+      - name: Package openslinky-linux.zip
+        run: |
+          mkdir -p dist-linux
+          cp linux/slinky-linux.sh dist-linux/
+          chmod +x dist-linux/slinky-linux.sh
+          cp SlinkyNative/payload/slinky-srg.jar dist-linux/
+          cp SlinkyNative/payload/slinky-official.jar dist-linux/
+          cp SlinkyClient/build/libs/*.jar dist-linux/
+          cd dist-linux && zip -r ../openslinky-linux.zip .
+
       - name: Upload Linux Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: openslinky-linux
-          path: |
-            SlinkyClient/build/libs/*.jar
-            SlinkyNative/payload/slinky-srg.jar
-            SlinkyNative/payload/slinky-official.jar
+          path: openslinky-linux.zip
 
-      - name: Upload Linux JARs to Release
+      - name: Upload Linux ZIP to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.0-patched \
-            SlinkyClient/build/libs/*.jar \
-            SlinkyNative/payload/slinky-srg.jar \
-            SlinkyNative/payload/slinky-official.jar \
-            --clobber
+          gh release upload v1.0.0-patched openslinky-linux.zip --clobber
